@@ -1139,7 +1139,7 @@ fn build_tray(app: &tauri::AppHandle) -> tauri::Result<()> {
     let mut builder = TrayIconBuilder::with_id("main")
         .menu(&menu)
         .show_menu_on_left_click(false)
-        .tooltip("3dbilbiothek")
+        .tooltip("3DBibliothek")
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open" => show_window(app),
             "quit" => app.exit(0),
@@ -1232,7 +1232,7 @@ fn apply_context_menu(enabled: bool) -> bool {
                     "/t",
                     "REG_SZ",
                     "/d",
-                    "In 3dbilbiothek anzeigen",
+                    "In 3DBibliothek anzeigen",
                     "/f",
                 ])
                 .output();
@@ -1293,7 +1293,7 @@ fn apply_context_menu(enabled: bool) -> bool {
                     "/t",
                     "REG_SZ",
                     "/d",
-                    "In 3dbilbiothek aufnehmen",
+                    "In 3DBibliothek aufnehmen",
                     "/f",
                 ])
                 .output();
@@ -2038,7 +2038,7 @@ async fn browse_directory(path: Option<String>) -> Result<BrowseListing, String>
 #[tauri::command]
 async fn pick_folder() -> Result<Option<String>, String> {
     Ok(rfd::FileDialog::new()
-        .set_title("Ordner für die 3dbilbiothek wählen")
+        .set_title("Ordner für die 3DBibliothek wählen")
         .pick_folder()
         .map(|path| path.to_string_lossy().to_string()))
 }
@@ -3275,7 +3275,7 @@ async fn install_update(app: tauri::AppHandle, url: String) -> Result<(), String
         return Err("Update-Download nur über https:// möglich".to_string());
     }
 
-    let target = std::env::temp_dir().join("3dbilbiothek_update.exe");
+    let target = std::env::temp_dir().join("3DBibliothek_update.exe");
     let script = format!(
         "{tls}Invoke-WebRequest -UseBasicParsing -Uri '{source}' -OutFile '{dest}'",
         tls = PS_TLS,
@@ -3445,5 +3445,5 @@ fn main() {
             install_update
         ])
         .run(tauri::generate_context!())
-        .expect("3dbilbiothek konnte nicht gestartet werden");
+        .expect("3DBibliothek konnte nicht gestartet werden");
 }

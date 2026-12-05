@@ -2154,7 +2154,7 @@ function openSettingsModal(section = '') {
       <section class="settings-section">
         <h3>Info</h3>
         <div class="settings-row">
-          <div class="settings-main"><b>3DBibliothek</b><span>Erstellt von xLiviax-Dev · github.com/xLiviax-Dev</span></div>
+          <div class="settings-main"><b>3DBibliothek</b><span>Erstellt von xLiviax</span></div>
         </div>
         <div class="settings-row">
           <div class="settings-main"><b>Konfiguration</b><span class="mono break">${esc(settings.configPath || '–')}</span></div>

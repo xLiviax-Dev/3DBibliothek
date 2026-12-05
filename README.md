@@ -39,7 +39,7 @@ npm run build    # Release bauen
 Ergebnis:
 
 - `src-tauri/target/release/druckbibliothek.exe`
-- `src-tauri/target/release/bundle/nsis/3DBibliothek_1.0.0_x64-setup.exe`
+- `src-tauri/target/release/bundle/nsis/3DBibliothek_1.0.1_x64-setup.exe`
 
 Für die portable Variante die EXE so umbenennen, dass „portable" im Namen steht
 (z. B. `3DBibliothek-portable.exe`); sie legt ihre `config.json` dann neben die EXE.
@@ -57,5 +57,10 @@ Einstellungen und Vorschaubilder beim Umbenennen des Programms erhalten bleiben.
 
 - Die 3D-Vorschau lädt Dateien bis 120 MB automatisch; größere lassen sich im
   Detailbereich bewusst trotzdem erzeugen, hart begrenzt auf 512 MB.
-- Updates werden nur über `https://` geladen. Eine Signaturprüfung gibt es noch nicht –
-  die Update-Adresse sollte deshalb auf ein eigenes Release zeigen.
+- Updates werden nur über `https://` geladen. Eine Signaturprüfung gibt es nicht –
+  maßgeblich ist, dass nur das eigene Release unter
+  `github.com/xLiviax-Dev/3DBibliothek` als Quelle dient.
+- Die Update-Adresse ist standardmäßig
+  `https://github.com/xLiviax-Dev/3DBibliothek/releases/latest/download/update.json`.
+  Beim Release also `update.json` mit `version`, `notes` und `url` (Setup-EXE)
+  mit hochladen, dann findet die alte Version das Update.

@@ -1,6 +1,6 @@
 {
   "name": "druckbibliothek",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Lokale 3DBibliothek für STL-, 3MF-, OBJ- und STEP-Dateien",
   "scripts": {
